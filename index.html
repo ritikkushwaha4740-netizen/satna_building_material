@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satna Building Material – Construction Materials</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Hind:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --orange: #E8650A;
+            --orange-dark: #B84D00;
+            --orange-light: #FFF3E8;
+            --charcoal: #1C1C1E;
+            --charcoal2: #2C2C2E;
+            --gray: #8E8E93;
+            --gray-light: #F2F2F7;
+            --white: #FFFFFF;
+            --border: #E0E0E0;
+            --success: #34C759;
+            --wa-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            background: var(--gray-light);
+            color: var(--charcoal);
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--charcoal);
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--orange);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--white);
+            font-weight: 400;
+            font-size: 1rem;
+            display: block;
+            line-height: 0.9;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-btn {
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.1rem;
+            border-radius: 8px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-count {
+            background: white;
+            color: var(--orange);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .admin-link {
+            color: var(--gray);
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: underline;
+            background: none;
+            border: none;
+            font-family: 'Hind', sans-serif;
+        }
+
+        .admin-link:hover {
+            color: var(--orange);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal2) 100%);
+            padding: 2.5rem 1.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🏗️';
+            font-size: 8rem;
+            position: absolute;
+            right: -1rem;
+            top: -1rem;
+            opacity: 0.08;
+            line-height: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero p {
+            color: #aaa;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ccc;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* ===== NAV TABS ===== */
+        .cat-nav {
+            background: white;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cat-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            white-space: nowrap;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border);
+            background: white;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--charcoal);
+            transition: all 0.2s;
+        }
+
+        .cat-btn.active,
+        .cat-btn:hover {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: white;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .products-section {
+            padding: 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-icon {
+            background: var(--orange-light);
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 0.75rem;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+
+        .product-unit {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 1px;
+        }
+
+        .product-price {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-top: 4px;
+        }
+
+        .qty-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--charcoal);
+            transition: all 0.15s;
+        }
+
+        .qty-btn:hover {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: white;
+        }
+
+        .qty-input {
+            width: 42px;
+            height: 28px;
+            text-align: center;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            outline: none;
+        }
+
+        .qty-input:focus {
+            border-color: var(--orange);
+        }
+
+        .add-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 7px;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--orange);
+        }
+
+        .add-btn.added {
+            background: var(--success);
+        }
+
+        /* ===== CART PANEL ===== */
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        .cart-panel {
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: min(380px, 100vw);
+            background: white;
+            z-index: 201;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .cart-panel.open {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-header h3 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            line-height: 1;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item-icon {
+            font-size: 1.8rem;
+            width: 44px;
+            height: 44px;
+            background: var(--orange-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-detail {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--orange);
+            font-family: 'Baloo 2', cursive;
+        }
+
+        .cart-remove {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .cart-remove:hover {
+            color: red;
+        }
+
+        .cart-footer {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .cart-total span {
+            font-size: 1rem;
+        }
+
+        .cart-total strong {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.4rem;
+            color: var(--orange);
+        }
+
+        .wa-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--wa-green);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .wa-btn:hover {
+            background: #1aab4e;
+        }
+
+        .wa-icon {
+            font-size: 1.3rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray);
+        }
+
+        .empty-cart .empty-icon {
+            font-size: 3rem;
+        }
+
+        /* ===== ADMIN ===== */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .admin-login {
+            max-width: 380px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-login h2 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-login p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            color: var(--charcoal);
+        }
+
+        .form-group input:focus {
+            border-color: var(--orange);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .login-btn:hover {
+            background: var(--orange-dark);
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        .admin-panel {
+            padding: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .admin-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-topbar h2 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1.5px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: 'Hind', sans-serif;
+            cursor: pointer;
+            color: var(--charcoal);
+            font-size: 0.85rem;
+        }
+
+        .logout-btn:hover {
+            border-color: red;
+            color: red;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--charcoal);
+        }
+
+        .admin-table-wrap {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+        }
+
+        .admin-table-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-table-header h3 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--gray-light);
+            padding: 10px 1rem;
+            text-align: left;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .price-input {
+            width: 100px;
+            padding: 6px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            outline: none;
+        }
+
+        .price-input:focus {
+            border-color: var(--orange);
+        }
+
+        .save-btn {
+            padding: 6px 14px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: var(--orange-dark);
+        }
+
+        .stock-toggle {
+            position: relative;
+            width: 42px;
+            height: 22px;
+            display: inline-block;
+        }
+
+        .stock-toggle input {
+            display: none;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            background: #ccc;
+            border-radius: 22px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        input:checked+.toggle-slider {
+            background: var(--success);
+        }
+
+        input:checked+.toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        .wa-settings {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .wa-settings h3 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .wa-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .wa-row input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .wa-row input:focus {
+            border-color: var(--wa-green);
+        }
+
+        .img-url-input {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.8rem;
+            color: var(--charcoal);
+            outline: none;
+            min-width: 140px;
+        }
+
+        .img-url-input:focus {
+            border-color: var(--orange);
+        }
+
+        .img-thumb {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            display: block;
+        }
+
+        .img-thumb-placeholder {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: var(--orange-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            border: 1.5px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .stock-yes {
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+
+        .stock-no {
+            color: red;
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+
+        .del-btn {
+            padding: 6px 10px;
+            background: none;
+            color: #ccc;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .del-btn:hover {
+            background: #fff0f0;
+            border-color: red;
+            color: red;
+        }
+
+        .edit-input {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.85rem;
+            color: var(--charcoal);
+            outline: none;
+            min-width: 80px;
+        }
+
+        .edit-input:focus {
+            border-color: var(--orange);
+        }
+
+        .edit-select {
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.82rem;
+            color: var(--charcoal);
+            outline: none;
+            background: white;
+            cursor: pointer;
+        }
+
+        .edit-select:focus {
+            border-color: var(--orange);
+        }
+
+        /* Add Product Form */
+        .add-product-box {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .add-product-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .add-product-header h3 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .add-toggle-btn {
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .add-form-body {
+            padding: 1.25rem;
+            display: none;
+        }
+
+        .add-form-body.open {
+            display: block;
+        }
+
+        .add-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .add-form-grid .form-group {
+            margin-bottom: 0;
+        }
+
+        .add-form-grid label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .add-form-grid input,
+        .add-form-grid select {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            color: var(--charcoal);
+        }
+
+        .add-form-grid input:focus,
+        .add-form-grid select:focus {
+            border-color: var(--orange);
+        }
+
+        .add-submit-btn {
+            padding: 10px 24px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-submit-btn:hover {
+            background: var(--orange-dark);
+        }
+
+        .emoji-preview {
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding-top: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* ===== QUALITY MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 300;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .quality-modal {
+            background: white;
+            border-radius: 24px 24px 0 0;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding-bottom: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.open .quality-modal {
+            transform: translateY(0);
+        }
+
+        .modal-drag {
+            width: 40px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            margin: 12px auto 0;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-head-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            background: var(--orange-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .modal-head-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-head-info h3 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .modal-head-info p {
+            font-size: 0.82rem;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        .modal-section-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 1rem 1.25rem 0.4rem;
+        }
+
+        .quality-list {
+            padding: 0 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .quality-card {
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quality-card:hover {
+            border-color: var(--orange);
+            background: var(--orange-light);
+        }
+
+        .quality-card.selected {
+            border-color: var(--orange);
+            background: var(--orange-light);
+        }
+
+        .quality-card.selected .q-radio {
+            background: var(--orange);
+            border-color: var(--orange);
+        }
+
+        .quality-card.selected .q-radio::after {
+            display: block;
+        }
+
+        .q-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .q-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.15s;
+        }
+
+        .q-radio::after {
+            content: '';
+            display: none;
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .q-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .q-desc {
+            font-size: 0.78rem;
+            color: var(--gray);
+            margin-top: 1px;
+        }
+
+        .q-price {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--orange);
+        }
+
+        .modal-qty-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem 0;
+            flex-wrap: wrap;
+        }
+
+        .modal-qty-label {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--gray);
+        }
+
+        .modal-qty-ctrl {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-add-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            min-width: 180px;
+        }
+
+        .modal-add-btn:hover {
+            background: var(--orange);
+        }
+
+        .no-variants-msg {
+            padding: 1rem 1.25rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Product card tap hint */
+        .tap-hint {
+            font-size: 0.72rem;
+            color: var(--orange);
+            font-weight: 600;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .variants-count-badge {
+            display: inline-block;
+            background: var(--orange-light);
+            color: var(--orange);
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            margin-top: 4px;
+        }
+
+        /* Admin quality manager */
+        .variants-manager {
+            background: var(--gray-light);
+            border-radius: 10px;
+            padding: 0.75rem;
+            margin-top: 8px;
+        }
+
+        .variant-row-admin {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .variant-row-admin input {
+            padding: 5px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 7px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.82rem;
+            outline: none;
+            color: var(--charcoal);
+        }
+
+        .variant-row-admin input:focus {
+            border-color: var(--orange);
+        }
+
+        .v-del-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px;
+        }
+
+        .v-del-btn:hover {
+            color: red;
+        }
+
+        .add-variant-btn {
+            background: none;
+            border: 1.5px dashed var(--orange);
+            color: var(--orange);
+            border-radius: 7px;
+            padding: 5px 12px;
+            font-family: 'Hind', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .add-variant-btn:hover {
+            background: var(--orange-light);
+        }
+
+        .manage-q-btn {
+            padding: 5px 10px;
+            background: var(--orange-light);
+            color: var(--orange);
+            border: 1.5px solid var(--orange);
+            border-radius: 7px;
+            font-family: 'Hind', sans-serif;
+            font-weight: 600;
+            font-size: 0.78rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            🧱 Satna Building Material
+            <span>Construction Materials</span>
+        </div>
+        <div class="header-right">
+            <button class="cart-btn" onclick="openCart()">
+                🛒 Cart
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="admin-link" onclick="goAdmin()">Admin</button>
+        </div>
+    </header>
+
+    <!-- ===== USER PAGE ===== -->
+    <div class="page active" id="userPage">
+        <div class="hero">
+            <h1>Ghar Banao,<br><span>Hamare Saath!</span></h1>
+            <p>Premium construction materials — seedha aapke paas</p>
+            <div class="hero-badges">
+                <span class="badge">🚚 Free Delivery</span>
+                <span class="badge">⭐ Best Quality</span>
+                <span class="badge">📞 24/7 Support</span>
+            </div>
+        </div>
+
+        <!-- CATEGORY NAV -->
+        <div class="cat-nav">
+            <button class="cat-btn active" onclick="filterCat(this, 'all')">Sab Kuch</button>
+            <button class="cat-btn" onclick="filterCat(this, 'binding')">Binding</button>
+            <button class="cat-btn" onclick="filterCat(this, 'aggregate')">Aggregate</button>
+            <button class="cat-btn" onclick="filterCat(this, 'steel')">Steel</button>
+            <button class="cat-btn" onclick="filterCat(this, 'finish')">Finishing</button>
+            <button class="cat-btn" onclick="filterCat(this, 'other')">Electrical/Pipe</button>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="products-section">
+            <div class="section-title">🏗️ Hamare Products</div>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+
+        <footer>© 2025 Satna Building Material | Bhopal, Madhya Pradesh | Powered by ❤️</footer>
+    </div>
+
+    <!-- ===== ADMIN PAGE ===== -->
+    <div class="page" id="adminPage">
+        <!-- LOGIN FORM -->
+        <div style="padding: 1rem;" id="loginSection">
+            <div class="admin-login">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔐</div>
+                <h2>Admin Login</h2>
+                <p>Sirf authorized log hi products manage kar sakte hain</p>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" placeholder="Password daalo..."
+                        onkeydown="if(event.key==='Enter')doLogin()">
+                </div>
+                <button class="login-btn" onclick="doLogin()">Login Karo</button>
+                <div class="error-msg" id="loginError"></div>
+                <div style="margin-top: 1rem; text-align: center;">
+                    <button onclick="goUser()"
+                        style="background: none; border: none; color: var(--gray); cursor: pointer; font-size: 0.85rem; font-family: Hind, sans-serif;">←
+                        Wapas Shop Par Jao</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL (after login) -->
+        <div style="display: none;" id="adminSection">
+            <div class="admin-panel">
+                <div class="admin-topbar">
+                    <h2>⚙️ Admin Dashboard</h2>
+                    <div style="display:flex; gap: 0.75rem; align-items: center;">
+                        <button onclick="goUser()"
+                            style="background: none; border: 1.5px solid var(--border); padding: 6px 14px; border-radius: 8px; font-family: Hind,sans-serif; cursor: pointer; font-size: 0.85rem;">🛒
+                            Shop Dekho</button>
+                        <button class="logout-btn" onclick="doLogout()">Logout</button>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Kul Products</div>
+                        <div class="stat-value" id="totalProducts">6</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Available Products</div>
+                        <div class="stat-value" id="availableProducts">6</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">WhatsApp Number</div>
+                        <div class="stat-value" style="font-size:1rem; margin-top: 4px;" id="waDisplay">Set Karo ↓</div>
+                    </div>
+                </div>
+
+                <!-- WHATSAPP SETTINGS -->
+                <div class="wa-settings">
+                    <h3>📱 WhatsApp Number</h3>
+                    <div class="wa-row">
+                        <input type="tel" id="waInput" value="919713863637" maxlength="15" readonly
+                            style="background:#f5f5f5; color:var(--gray); cursor:not-allowed;">
+                        <span
+                            style="background:var(--success); color:white; padding: 8px 14px; border-radius:10px; font-size:0.85rem; font-weight:600;">✅
+                            Set Hai</span>
+                    </div>
+                    <p style="font-size: 0.78rem; color: var(--gray); margin-top: 6px;">+91 97138 63637 — Permanently
+                        set hai, change ki zaroorat nahi.</p>
+                </div>
+
+                <!-- PRODUCT TABLE -->
+                <div class="admin-table-wrap" style="margin-top: 1rem;">
+                    <div class="admin-table-header">
+                        <h3>📦 Products Manage Karo</h3>
+                        <span style="font-size:0.78rem; color:var(--gray);">Name, unit, price sab edit kar sakte
+                            ho</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Emoji</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Unit</th>
+                                    <th>Price (₹)</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ADD NEW PRODUCT -->
+                <div class="add-product-box">
+                    <div class="add-product-header" onclick="toggleAddForm()">
+                        <h3>➕ Naya Product Add Karo</h3>
+                        <button class="add-toggle-btn" id="addToggleBtn">+ Add Karo</button>
+                    </div>
+                    <div class="add-form-body" id="addFormBody">
+                        <div class="add-form-grid">
+                            <div class="form-group">
+                                <label>Emoji (icon)</label>
+                                <input type="text" id="new_emoji" placeholder="🧱" maxlength="4"
+                                    oninput="document.getElementById('emojiPreview').textContent=this.value||'❓'">
+                            </div>
+                            <div class="form-group">
+                                <label>Preview</label>
+                                <div class="emoji-preview" id="emojiPreview">❓</div>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label>Product ka Naam *</label>
+                                <input type="text" id="new_name" placeholder="e.g. River Sand, White Cement...">
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label>Image URL (optional) — Google se copy karo ya koi bhi image link</label>
+                                <input type="url" id="new_image" placeholder="https://example.com/cement.jpg">
+                            </div>
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select id="new_cat">
+                                    <option value="binding">Binding</option>
+                                    <option value="aggregate">Aggregate</option>
+                                    <option value="steel">Steel</option>
+                                    <option value="finish">Finishing</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Unit *</label>
+                                <input type="text" id="new_unit" placeholder="e.g. Bag (50kg), Truck...">
+                            </div>
+                            <div class="form-group">
+                                <label>Price (₹) *</label>
+                                <input type="number" id="new_price" placeholder="0" min="1">
+                            </div>
+                        </div>
+                        <div style="display:flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                            <button class="add-submit-btn" onclick="addNewProduct()">✅ Product Add Karo</button>
+                            <button onclick="toggleAddForm()"
+                                style="background:none; border:1.5px solid var(--border); padding: 9px 18px; border-radius: 10px; cursor: pointer; font-family: Hind,sans-serif; font-size: 0.9rem;">Cancel</button>
+                        </div>
+                        <div id="addError" style="color:red; font-size:0.85rem; margin-top: 0.5rem;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- QUALITY MODAL -->
+    <div class="modal-overlay" id="qualityOverlay" onclick="closeQualityModal(event)">
+        <div class="quality-modal" id="qualityModal">
+            <div class="modal-drag"></div>
+            <div class="modal-head">
+                <div class="modal-head-img" id="modalImg">🧱</div>
+                <div class="modal-head-info">
+                    <h3 id="modalName">Product</h3>
+                    <p id="modalUnit">Unit</p>
+                </div>
+            </div>
+            <div class="modal-section-title">Quality / Grade Chuniye</div>
+            <div class="quality-list" id="qualityList"></div>
+            <div class="modal-qty-row">
+                <span class="modal-qty-label">Kitni Quantity:</span>
+                <div class="modal-qty-ctrl">
+                    <button class="qty-btn" onclick="modalQtyChange(-1)">−</button>
+                    <input class="qty-input" id="modalQty" type="number" value="1" min="1" max="999">
+                    <button class="qty-btn" onclick="modalQtyChange(1)">+</button>
+                </div>
+                <button class="modal-add-btn" id="modalAddBtn" onclick="addFromModal()">🛒 Cart Mein Daalo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3>🛒 Aapka Cart</h3>
+            <button class="close-btn" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <div class="empty-icon">🛒</div>
+                <p style="margin-top: 0.75rem; color: var(--gray);">Cart khali hai!<br>Kuch products add karo.</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Kul Rakam:</span>
+                <strong id="cartTotal">₹0</strong>
+            </div>
+            <button class="wa-btn" onclick="bookOnWhatsApp()">
+                <span class="wa-icon">📲</span>
+                WhatsApp Par Book Karo
+            </button>
+            <p style="font-size: 0.78rem; color: var(--gray); text-align: center; margin-top: 0.5rem;">
+                Order seedha WhatsApp par jayega
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ===== DATA =====
+        const DATA_VERSION = 3;
+        if (parseInt(localStorage.getItem('nirman_data_v') || '0') < DATA_VERSION) {
+            localStorage.removeItem('nirman_products');
+            localStorage.setItem('nirman_data_v', DATA_VERSION);
+        }
+        let products = JSON.parse(localStorage.getItem('nirman_products') || 'null') || [
+            {
+                id: 1, name: 'Cement', emoji: '🏺',
+                image: 'https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&q=80',
+                unit: 'Bag (50kg)', price: 400, cat: 'binding', inStock: true,
+                variants: [
+                    { id: 'v1a', name: 'OPC 53 Grade', desc: 'High strength, fast setting', price: 420 },
+                    { id: 'v1b', name: 'OPC 43 Grade', desc: 'General construction use', price: 400 },
+                    { id: 'v1c', name: 'PPC (Portland Pozzolana)', desc: 'Economical, good durability', price: 370 },
+                    { id: 'v1d', name: 'White Cement', desc: 'Finishing & aesthetic work', price: 650 },
+                ]
+            },
+            {
+                id: 2, name: 'Sand (Baalu)', emoji: '🏝️',
+                image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&q=80',
+                unit: 'Truck', price: 8500, cat: 'aggregate', inStock: true,
+                variants: [
+                    { id: 'v2a', name: 'River Sand (Nadi ka Baalu)', desc: 'Best for construction', price: 9500 },
+                    { id: 'v2b', name: 'M-Sand (Manufactured)', desc: 'Cost effective alternative', price: 8500 },
+                    { id: 'v2c', name: 'Plaster Sand', desc: 'Fine, for plastering work', price: 8000 },
+                ]
+            },
+            {
+                id: 3, name: 'Aggregate (Gitti)', emoji: '🪨',
+                image: 'https://images.unsplash.com/photo-1567769082346-bc0cbfddcc8e?w=400&q=80',
+                unit: 'Truck', price: 9500, cat: 'aggregate', inStock: true,
+                variants: [
+                    { id: 'v3a', name: '20mm Aggregate', desc: 'Slab & column work', price: 9500 },
+                    { id: 'v3b', name: '12mm Aggregate', desc: 'General use', price: 9000 },
+                    { id: 'v3c', name: '6mm Aggregate', desc: 'Fine aggregate', price: 8500 },
+                    { id: 'v3d', name: '40mm Aggregate', desc: 'Foundation work', price: 9800 },
+                ]
+            },
+            {
+                id: 4, name: 'Sariya (TMT Bar)', emoji: '🔩',
+                image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=80',
+                unit: 'Bundle (10 rods)', price: 6500, cat: 'steel', inStock: true,
+                variants: [
+                    { id: 'v4a', name: '8mm TMT', desc: 'Light work, stirrups', price: 5200 },
+                    { id: 'v4b', name: '10mm TMT', desc: 'Slab reinforcement', price: 5800 },
+                    { id: 'v4c', name: '12mm TMT', desc: 'Column & beam work', price: 6500 },
+                    { id: 'v4d', name: '16mm TMT', desc: 'Heavy structural work', price: 8200 },
+                    { id: 'v4e', name: 'Fe-500 Grade', desc: 'Premium high strength', price: 9000 },
+                ]
+            },
+            {
+                id: 5, name: 'Paint', emoji: '🪣',
+                image: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400&q=80',
+                unit: 'Tin (20L)', price: 2800, cat: 'finish', inStock: true,
+                variants: [
+                    { id: 'v5a', name: 'Distemper', desc: 'Basic wall coating', price: 1200 },
+                    { id: 'v5b', name: 'Interior Emulsion', desc: 'Smooth finish, washable', price: 2200 },
+                    { id: 'v5c', name: 'Exterior Emulsion', desc: 'Weather resistant', price: 2800 },
+                    { id: 'v5d', name: 'Enamel Paint', desc: 'Doors, windows & metal', price: 3200 },
+                    { id: 'v5e', name: 'Texture Paint', desc: 'Decorative wall finish', price: 4500 },
+                ]
+            },
+            {
+                id: 6, name: 'Bricks (Eent)', emoji: '🧱',
+                image: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?w=400&q=80',
+                unit: '1000 pcs', price: 7200, cat: 'finish', inStock: true,
+                variants: [
+                    { id: 'v6a', name: 'Normal Eent (Red Brick)', desc: 'Standard construction', price: 6500 },
+                    { id: 'v6b', name: 'Fly Ash Brick', desc: 'Light weight, eco-friendly', price: 7200 },
+                    { id: 'v6c', name: 'AAC Block', desc: 'Aerated, good insulation', price: 9500 },
+                    { id: 'v6d', name: 'Hollow Block', desc: 'Partition walls', price: 8000 },
+                ]
+            },
+            {
+                id: 7, name: 'Tiles (Farsh)', emoji: '🔲',
+                image: 'https://images.unsplash.com/photo-1615971677499-5467cbab01c0?w=400&q=80',
+                unit: 'Box (1.5 sqm)', price: 950, cat: 'finish', inStock: true,
+                variants: [
+                    { id: 'v7a', name: 'Ceramic Tile', desc: 'Bathroom, kitchen use', price: 650 },
+                    { id: 'v7b', name: 'Vitrified Tile', desc: 'Living room, hall', price: 950 },
+                    { id: 'v7c', name: 'Granite Tile', desc: 'Premium look & feel', price: 2200 },
+                    { id: 'v7d', name: 'Marble Tile', desc: 'Luxury flooring', price: 3500 },
+                    { id: 'v7e', name: 'Anti-Skid Tile', desc: 'Stairs, outdoor areas', price: 850 },
+                ]
+            },
+            {
+                id: 8, name: 'PVC Pipe', emoji: '🔵',
+                image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80',
+                unit: 'Piece (6m)', price: 280, cat: 'other', inStock: true,
+                variants: [
+                    { id: 'v8a', name: 'Half Inch (½")', desc: 'Water supply line', price: 120 },
+                    { id: 'v8b', name: '3/4 Inch', desc: 'Main water line', price: 180 },
+                    { id: 'v8c', name: '1 Inch', desc: 'Heavy water supply', price: 250 },
+                    { id: 'v8d', name: '2 Inch', desc: 'Drain pipe', price: 320 },
+                    { id: 'v8e', name: '4 Inch (Sewage)', desc: 'Underground drainage', price: 580 },
+                ]
+            },
+            {
+                id: 9, name: 'Steel Binding Wire', emoji: '🌀',
+                image: 'https://images.unsplash.com/photo-1586864387789-628af9feed72?w=400&q=80',
+                unit: 'Roll (1kg)', price: 75, cat: 'steel', inStock: true,
+                variants: [
+                    { id: 'v9a', name: '16 Gauge Wire', desc: 'Standard binding wire', price: 75 },
+                    { id: 'v9b', name: '18 Gauge Wire', desc: 'Light duty binding', price: 65 },
+                    { id: 'v9c', name: 'GI Wire (Galvanized)', desc: 'Rust resistant', price: 110 },
+                ]
+            },
+            {
+                id: 10, name: 'Waterproofing', emoji: '💧',
+                image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&q=80',
+                unit: 'Litre', price: 450, cat: 'finish', inStock: true,
+                variants: [
+                    { id: 'v10a', name: 'Dr. Fixit / SikaFlex', desc: 'Roof & terrace waterproofing', price: 480 },
+                    { id: 'v10b', name: 'Bitumen Paint', desc: 'Underground wall protection', price: 350 },
+                    { id: 'v10c', name: 'Crystalline Compound', desc: 'Concrete waterproofing', price: 620 },
+                    { id: 'v10d', name: 'Acrylic Coat', desc: 'Exterior wall coating', price: 550 },
+                ]
+            },
+            {
+                id: 11, name: 'Door (Darwaza)', emoji: '🚪',
+                image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&q=80',
+                unit: 'Piece', price: 5500, cat: 'finish', inStock: true,
+                variants: [
+                    { id: 'v11a', name: 'Flush Door (Hollow)', desc: 'Budget door', price: 3500 },
+                    { id: 'v11b', name: 'Flush Door (Solid)', desc: 'Heavy duty use', price: 5500 },
+                    { id: 'v11c', name: 'PVC Door', desc: 'Bathroom/toilet door', price: 4200 },
+                    { id: 'v11d', name: 'Teak Wood Door', desc: 'Premium hardwood', price: 18000 },
+                    { id: 'v11e', name: 'UPVC Door', desc: 'Weather proof, modern', price: 12000 },
+                ]
+            },
+            {
+                id: 12, name: 'Electrical Wire', emoji: '⚡',
+                image: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=400&q=80',
+                unit: 'Roll (90m)', price: 1800, cat: 'other', inStock: true,
+                variants: [
+                    { id: 'v12a', name: '1.5 Sq mm (Light)', desc: 'Lights & fans circuit', price: 1200 },
+                    { id: 'v12b', name: '2.5 Sq mm (Power)', desc: 'Switches & sockets', price: 1800 },
+                    { id: 'v12c', name: '4 Sq mm (AC)', desc: 'Air conditioner line', price: 2800 },
+                    { id: 'v12d', name: '6 Sq mm (Geyser)', desc: 'Heavy appliances', price: 4200 },
+                ]
+            },
+        ];
+
+        let cart = {};
+        let waNumber = localStorage.getItem('nirman_wa') || '919713863637';
+        const ADMIN_PASS = localStorage.getItem('nirman_pass') || 'admin123';
+
+        // ===== PRODUCT ILLUSTRATIONS (SVG) =====
+        const productSVGs = {
+            1: `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="180" fill="#ECEFF1"/>
+    <rect x="55" y="25" width="90" height="135" rx="10" fill="#90A4AE"/>
+    <rect x="62" y="32" width="76" height="121" rx="8" fill="#B0BEC5"/>
+    <rect x="68" y="42" width="64" height="55" rx="6" fill="#ECEFF1"/>
+    <text x="100" y="66" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="13" font-weight="900" fill="#455A64">CEMENT</text>
+    <text x="100" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#607D8B">50 KG BAG</text>
+    <rect x="75" y="106" width="50" height="10" rx="3" fill="#CFD8DC"/>
+    <rect x="75" y="120" width="50" height="10" rx="3" fill="#CFD8DC"/>
+    <rect x="78" y="16" width="44" height="14" rx="4" fill="#607D8B"/>
+    <rect x="85" y="19" width="30" height="8" rx="2" fill="#78909C"/>
+  </svg>`,
+
+            2: `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="180" fill="#FFFDE7"/>
+    <ellipse cx="100" cy="148" rx="85" ry="18" fill="#F9A825" opacity="0.5"/>
+    <path d="M 18 150 Q 55 60 100 45 Q 145 60 182 150 Z" fill="#FDD835"/>
+    <path d="M 30 150 Q 65 80 100 65 Q 135 80 170 150 Z" fill="#FFEE58"/>
+    <ellipse cx="100" cy="150" rx="72" ry="14" fill="#F9A825"/>
+    <circle cx="70" cy="120" r="3" fill="#F57F17" opacity="0.6"/>
+    <circle cx="90" cy="108" r="2.5" fill="#F57F17" opacity="0.6"/>
+    <circle cx="115" cy="112" r="3" fill="#F57F17" opacity="0.6"/>
+    <circle cx="130" cy="125" r="2.5" fill="#F57F17" opacity="0.6"/>
+    <circle cx="82" cy="130" r="2" fill="#F57F17" opacity="0.6"/>
+    <text x="100" y="98" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#795548" font-weight="bold">BAALU / SAND</text>
+  </svg>`,
+
+            3: `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="180" fill="#ECEFF1"/>
+    <ellipse cx="100" cy="152" rx="82" ry="16" fill="#90A4AE" opacity="0.5"/>
+    <circle cx="68" cy="130" r="26" fill="#78909C"/>
+    <circle cx="68" cy="130" r="22" fill="#90A4AE"/>
+    <circle cx="112" cy="125" r="30" fill="#607D8B"/>
+    <circle cx="112" cy="125" r="25" fill="#78909C"/>
+    <circle cx="148" cy="132" r="22" fill="#546E7A"/>
+    <circle cx="148" cy="132" r="18" fill="#607D8B"/>
+    <circle cx="88" cy="148" r="20" fill="#455A64"/>
+    <circle cx="88" cy="148" r="16" fill="#546E7A"/>
+    <circle cx="130" cy="148" r="18" fill="#607D8B"/>
+    <circle cx="130" cy="148" r="14" fill="#78909C"/>
+    <text x="100" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#37474F" font-weight="bold">GITTI / AGGREGATE</text>
+  </svg>`,
+
+            4: `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="180" fill="#FBE9E7"/>
+    <rect x="20" y="30" width="14" height="140" rx="7" fill="#BF360C"/>
+    <rect x="22" y="30" width="10" height="140" rx="5" fill="#E64A19"/>
+    <rect x="46" y="20" width="14" height="140" rx="7" fill="#BF360C"/>
+    <rect x="48" y="20" width="10" height="140" rx="5" fill="#E64A19"/>
+    <rect x="72" y="28" width="14" height="140" rx="7" fill="#BF360C"/>
+    <rect x="74" y="28" width="10" height="140" rx="5" fill="#E64A19"/>
+    <rect x="98" y="18" width="14" height="140" rx="7" fill="#BF360C"/>
+    <rect x="100" y="18" width="10" height="140" rx="5" fill="#E64A19"/>
+    <rect x="124" y="25" width="14" height="140" rx="7" fill="#BF360C"/>
+    <rect x="126" y="25" width="10" height="140" rx="5" fill="#E64A19"/>
+    <rect x="150" y="32" width="14" height="140" rx="7" fill="#BF360C"/>
+    <rect x="152" y="32" width="10" height="140" rx="5" fill="#E64A19"/>
+    <rect x="10" y="80" width="180" height="12" rx="4" fill="#FF7043" opacity="0.7"/>
+    <rect x="10" y="98" width="180" height="8" rx="3" fill="#FF7043" opacity="0.5"/>
+    <text x="100" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#BF360C" font-weight="bold">TMT SARIYA / REBAR</text>
+  </svg>`,
+
+            5: `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="180" fill="#F3E5F5"/>
+    <rect x="62" y="50" width="76" height="105" rx="10" fill="#CE93D8"/>
+    <rect x="65" y="53" width="70" height="99" rx="8" fill="#BA68C8"/>
+    <rect x="70" y="60" width="60" height="45" rx="5" fill="#E1BEE7"/>
+    <text x="100" y="82" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="#6A1B9A">PAINT</text>
+    <text x="100" y="97" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#7B1FA2">20 LITRE</text>
+    <rect x="78" y="115" width="44" height="8" rx="2" fill="#9C27B0" opacity="0.5"/>
+    <rect x="78" y="127" width="44" height="8" rx="2" fill="#9C27B0" opacity="0.5"/>
+    <rect x="78" y="139" width="44" height="8" rx="2" fill="#9C27B0" opacity="0.5"/>
+    <rect x="72" y="38" width="56" height="16" rx="6" fill="#AB47BC"/>
+    <rect x="88" y="22" width="24" height="22" rx="5" fill="#9C27B0"/>
+    <rect x="90" y="24" width="20" height="18" rx="4" fill="#AB47BC"/>
+    <circle cx="70" cy="30" r="8" fill="#F06292"/>
+    <circle cx="100" cy="25" r="6" fill="#FFB74D"/>
+    <circle cx="130" cy="30" r="8" fill="#4FC3F7"/>
+  </svg>`,
+
+            6: `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="180" fill="#FBE9E7"/>
+    <rect x="10" y="20" width="54" height="30" rx="3" fill="#C62828"/><rect x="11" y="21" width="52" height="28" rx="2" fill="#E53935"/>
+    <rect x="70" y="20" width="54" height="30" rx="3" fill="#B71C1C"/><rect x="71" y="21" width="52" height="28" rx="2" fill="#EF5350"/>
+    <rect x="130" y="20" width="54" height="30" rx="3" fill="#C62828"/><rect x="131" y="21" width="52" height="28" rx="2" fill="#E53935"/>
+    <rect x="10" y="55" width="54" height="3" rx="1" fill="#FFF8F6"/>
+    <rect x="70" y="55" width="54" height="3" rx="1" fill="#FFF8F6"/>
+    <rect x="130" y="55" width="54" height="3" rx="1" fill="#FFF8F6"/>
+    <rect x="38" y="62" width="54" height="30" rx="3" fill="#D32F2F"/><rect x="39" y="63" width="52" height="28" rx="2" fill="#EF5350"/>
+    <rect x="100" y="62" width="54" height="30" rx="3" fill="#C62828"/><rect x="101" y="63" width="52" height="28" rx="2" fill="#E53935"/>
+    <rect x="38" y="97" width="54" height="3" rx="1" fill="#FFF8F6"/>
+    <rect x="100" y="97" width="54" height="3" rx="1" fill="#FFF8F6"/>
+    <rect x="10" y="104" width="54" height="30" rx="3" fill="#C62828"/><rect x="11" y="105" width="52" height="28" rx="2" fill="#EF5350"/>
+    <rect x="70" y="104" width="54" height="30" rx="3" fill="#B71C1C"/><rect x="71" y="105" width="52" height="28" rx="2" fill="#EF5350"/>
+    <rect x="130" y="104" width="54" height="30" rx="3" fill="#C62828"/><rect x="131" y="105" width="52" height="28" rx="2" fill="#E53935"/>
+    <text x="100" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#B71C1C" font-weight="bold">BRICKS / EENT</text>
+  </svg>`
+        };
+
+        function getProductImgHTML(p) {
+            if (p.image) {
+                return `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML=productSVGs[${p.id}]||'${p.emoji}'">`;
+            }
+            return productSVGs[p.id] || p.emoji;
+        }
+        function saveProducts() {
+            localStorage.setItem('nirman_products', JSON.stringify(products));
+        }
+        function saveWANumber(n) {
+            localStorage.setItem('nirman_wa', n);
+            waNumber = n;
+        }
+
+        // ===== RENDER PRODUCTS =====
+        function renderProducts(cat = 'all') {
+            const grid = document.getElementById('productGrid');
+            const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+            grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}" onclick="openQualityModal(${p.id})">
+      <div class="product-icon">
+        ${getProductImgHTML(p)}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-unit">Per ${p.unit}</div>
+        ${p.inStock ? `
+          <div class="product-price">₹${Math.min(...(p.variants && p.variants.length ? p.variants.map(v => v.price) : [p.price])).toLocaleString('en-IN')} <span style="font-size:0.7rem;font-weight:400;color:var(--gray)">se shuru</span></div>
+          ${p.variants && p.variants.length ? `<div class="variants-count-badge">🎯 ${p.variants.length} Quality Options</div>` : ''}
+          <div class="tap-hint">👆 Tap karke quality chuniye</div>
+        ` : `<div style="margin-top: 8px; font-size: 0.8rem; color: red; font-weight: 600;">❌ Stock Nahi Hai</div>`}
+      </div>
+    </div>
+  `).join('');
+        }
+
+        function filterCat(el, cat) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            renderProducts(cat);
+        }
+
+        let selectedVariantId = null;
+        let modalProductId = null;
+
+        function openQualityModal(id) {
+            const p = products.find(x => x.id === id);
+            if (!p || !p.inStock) return;
+            modalProductId = id;
+            selectedVariantId = null;
+            document.getElementById('modalName').textContent = p.name;
+            document.getElementById('modalUnit').textContent = 'Per ' + p.unit;
+            const imgEl = document.getElementById('modalImg');
+            imgEl.innerHTML = p.image
+                ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML=productSVGs[${p.id}]||p.emoji">`
+                : (productSVGs[p.id] || p.emoji);
+            document.getElementById('modalQty').value = 1;
+            const list = document.getElementById('qualityList');
+            if (!p.variants || p.variants.length === 0) {
+                list.innerHTML = `<div class="no-variants-msg">Is product mein koi quality option set nahi hai.<br>Admin mein jaake quality add karo.</div>`;
+            } else {
+                list.innerHTML = p.variants.map(v => `
+      <div class="quality-card" id="qcard_${v.id}" onclick="selectVariant('${v.id}')">
+        <div class="q-left">
+          <div class="q-radio" id="qradio_${v.id}"></div>
+          <div>
+            <div class="q-name">${v.name}</div>
+            ${v.desc ? `<div class="q-desc">${v.desc}</div>` : ''}
+          </div>
+        </div>
+        <div class="q-price">₹${v.price.toLocaleString('en-IN')}</div>
+      </div>
+    `).join('');
+                // Auto-select first
+                selectVariant(p.variants[0].id);
+            }
+            document.getElementById('qualityOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function selectVariant(vid) {
+            document.querySelectorAll('.quality-card').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('.q-radio').forEach(r => r.classList.remove('selected') || (r.style.background = '') || (r.style.borderColor = ''));
+            const card = document.getElementById('qcard_' + vid);
+            if (card) card.classList.add('selected');
+            selectedVariantId = vid;
+        }
+
+        function modalQtyChange(delta) {
+            const input = document.getElementById('modalQty');
+            let v = parseInt(input.value) || 1;
+            v = Math.max(1, v + delta);
+            input.value = v;
+        }
+
+        function addFromModal() {
+            const p = products.find(x => x.id === modalProductId);
+            if (!p) return;
+            const qty = parseInt(document.getElementById('modalQty').value) || 1;
+            let variantName = '', variantPrice = p.price, variantDesc = '';
+            if (p.variants && p.variants.length > 0 && selectedVariantId) {
+                const v = p.variants.find(x => x.id === selectedVariantId);
+                if (v) { variantName = v.name; variantPrice = v.price; variantDesc = v.desc; }
+            }
+            const cartKey = p.id + '_' + (selectedVariantId || 'base');
+            if (!cart[cartKey]) {
+                cart[cartKey] = { ...p, qty: 0, variantName, variantPrice, variantDesc, cartKey };
+            }
+            cart[cartKey].qty += qty;
+            cart[cartKey].variantPrice = variantPrice;
+            updateCartUI();
+            closeQualityModal();
+            // Flash cart button
+            const btn = document.querySelector('.cart-btn');
+            btn.style.background = 'var(--success)';
+            setTimeout(() => btn.style.background = '', 1000);
+        }
+
+        function closeQualityModal(e) {
+            if (e && e.target !== document.getElementById('qualityOverlay')) return;
+            document.getElementById('qualityOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function addToCart(id) { openQualityModal(id); } // legacy compat
+
+        function removeFromCart(id) {
+            delete cart[id];
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const items = Object.values(cart);
+            const total = items.reduce((s, i) => s + (i.variantPrice || i.price) * i.qty, 0);
+            document.getElementById('cartCount').textContent = items.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString('en-IN');
+            const box = document.getElementById('cartItems');
+            if (items.length === 0) {
+                box.innerHTML = `<div class="empty-cart"><div class="empty-icon">🛒</div><p style="margin-top:0.75rem;color:var(--gray)">Cart khali hai!<br>Kuch products add karo.</p></div>`;
+            } else {
+                box.innerHTML = items.map(i => `
+      <div class="cart-item">
+        <div class="cart-item-icon">${i.image ? `<img src="${i.image}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='${i.emoji}'">` : i.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.name}${i.variantName ? ` <span style="font-size:0.75rem;color:var(--orange);font-weight:600;">(${i.variantName})</span>` : ''}</div>
+          <div class="cart-item-detail">${i.qty} × ₹${(i.variantPrice || i.price).toLocaleString('en-IN')}</div>
+        </div>
+        <div class="cart-item-price">₹${(i.qty * (i.variantPrice || i.price)).toLocaleString('en-IN')}</div>
+        <button class="cart-remove" onclick="removeFromCart('${i.cartKey || i.id}')">🗑️</button>
+      </div>
+    `).join('');
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cartOverlay').classList.add('open');
+            document.getElementById('cartPanel').classList.add('open');
+        }
+        function closeCart() {
+            document.getElementById('cartOverlay').classList.remove('open');
+            document.getElementById('cartPanel').classList.remove('open');
+        }
+
+        function bookOnWhatsApp() {
+            const items = Object.values(cart);
+            if (items.length === 0) { alert('Pehle kuch products select karo!'); return; }
+            if (!waNumber) { alert('WhatsApp number set nahi hai. Admin se contact karo.'); return; }
+            const total = items.reduce((s, i) => s + (i.variantPrice || i.price) * i.qty, 0);
+            const lines = items.map(i => `• ${i.name}${i.variantName ? ' (' + i.variantName + ')' : ''}: ${i.qty} ${i.unit} = ₹${(i.qty * (i.variantPrice || i.price)).toLocaleString('en-IN')}`).join('\n');
+            const msg = `🧱 *Satna Building Material – Naya Order*\n\nNamaste! Mujhe yeh saman chahiye:\n\n${lines}\n\n*Kul Rakam: ₹${total.toLocaleString('en-IN')}*\n\nKripya mujhe confirm karein. Dhanyawad! 🙏`;
+            window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg), '_blank');
+        }
+
+        // ===== ADMIN =====
+        function goAdmin() {
+            document.getElementById('userPage').classList.remove('active');
+            document.getElementById('adminPage').classList.add('active');
+        }
+        function goUser() {
+            document.getElementById('adminPage').classList.remove('active');
+            document.getElementById('userPage').classList.add('active');
+        }
+
+        function doLogin() {
+            const pw = document.getElementById('adminPassword').value;
+            const stored = localStorage.getItem('nirman_pass') || 'admin123';
+            if (pw === stored) {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('adminSection').style.display = 'block';
+                renderAdminTable();
+                const wa = localStorage.getItem('nirman_wa') || '';
+                document.getElementById('waInput').value = wa;
+                document.getElementById('waDisplay').textContent = wa ? wa : 'Set Karo ↓';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('loginError').textContent = '';
+            } else {
+                document.getElementById('loginError').textContent = '❌ Galat password! Try again.';
+            }
+        }
+
+        function doLogout() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('adminSection').style.display = 'none';
+        }
+
+        function saveWA() {
+            const v = document.getElementById('waInput').value.trim().replace(/\D/g, '');
+            if (!v || v.length < 10) { alert('Valid number daalo (e.g. 919876543210)'); return; }
+            saveWANumber(v);
+            document.getElementById('waDisplay').textContent = v;
+            alert('✅ WhatsApp number save ho gaya!');
+        }
+
+        function renderAdminTable() {
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('availableProducts').textContent = products.filter(p => p.inStock).length;
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = products.map(p => `
+    <tr>
+      <td style="min-width:90px;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+          ${p.image
+                    ? `<img src="${p.image}" class="img-thumb" onerror="this.outerHTML='<div class=img-thumb-placeholder>${p.emoji}</div>'">`
+                    : `<div class="img-thumb-placeholder">${p.emoji}</div>`}
+          <input class="edit-input img-url-input" id="image_${p.id}" value="${p.image || ''}" placeholder="Image URL..." style="font-size:0.72rem; width:80px;">
+        </div>
+      </td>
+      <td><input class="edit-input" id="emoji_${p.id}" value="${p.emoji}" style="width:60px; text-align:center; font-size:1.2rem;"></td>
+      <td><input class="edit-input" id="name_${p.id}" value="${p.name}" style="min-width:120px;"></td>
+      <td>
+        <select class="edit-select" id="cat_${p.id}">
+          <option value="binding" ${p.cat === 'binding' ? 'selected' : ''}>Binding</option>
+          <option value="aggregate" ${p.cat === 'aggregate' ? 'selected' : ''}>Aggregate</option>
+          <option value="steel" ${p.cat === 'steel' ? 'selected' : ''}>Steel</option>
+          <option value="finish" ${p.cat === 'finish' ? 'selected' : ''}>Finishing</option>
+          <option value="other" ${p.cat === 'other' ? 'selected' : ''}>Other</option>
+        </select>
+      </td>
+      <td><input class="edit-input" id="unit_${p.id}" value="${p.unit}" style="min-width:110px;"></td>
+      <td><input class="price-input" id="price_${p.id}" type="number" value="${p.price}" min="1"></td>
+      <td>
+        <label class="stock-toggle">
+          <input type="checkbox" id="stock_${p.id}" ${p.inStock ? 'checked' : ''} onchange="toggleStock(${p.id})">
+          <span class="toggle-slider"></span>
+        </label>
+        <span id="stockLabel_${p.id}" class="${p.inStock ? 'stock-yes' : 'stock-no'}" style="margin-left:8px;">
+          ${p.inStock ? 'Available' : 'Out of Stock'}
+        </span>
+      </td>
+      <td style="display:flex; gap: 6px; flex-wrap: wrap;">
+        <button class="save-btn" onclick="saveRow(${p.id})">💾 Save</button>
+        <button class="del-btn" onclick="deleteProduct(${p.id})">🗑️</button>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="8" style="background:var(--gray-light); padding: 0.5rem 1rem 0.75rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+          <span style="font-size:0.78rem; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:0.5px;">🎯 Qualities (${(p.variants || []).length})</span>
+          <button class="manage-q-btn" onclick="toggleVariantsPanel(${p.id})">+ Manage Karo</button>
+        </div>
+        <div id="vpanel_${p.id}" style="display:none;">
+          <div class="variants-manager" id="vlist_${p.id}"></div>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+        }
+
+        function saveRow(id) {
+            const p = products.find(x => x.id === id);
+            const name = document.getElementById('name_' + id).value.trim();
+            const price = parseInt(document.getElementById('price_' + id).value);
+            const unit = document.getElementById('unit_' + id).value.trim();
+            const emoji = document.getElementById('emoji_' + id).value.trim();
+            const cat = document.getElementById('cat_' + id).value;
+            const image = document.getElementById('image_' + id).value.trim();
+            if (!name) { alert('Product ka naam daalo!'); return; }
+            if (!price || price < 1) { alert('Valid price daalo!'); return; }
+            if (!unit) { alert('Unit daalo!'); return; }
+            p.name = name; p.price = price; p.unit = unit;
+            p.emoji = emoji || p.emoji; p.cat = cat; p.image = image;
+            saveProducts();
+            renderProducts();
+            const btn = event.target;
+            btn.textContent = '✅ Saved!';
+            setTimeout(() => { btn.textContent = '💾 Save'; renderAdminTable(); }, 1200);
+        }
+
+        function savePrice(id) { saveRow(id); }
+
+        function toggleVariantsPanel(id) {
+            const panel = document.getElementById('vpanel_' + id);
+            const isOpen = panel.style.display !== 'none';
+            panel.style.display = isOpen ? 'none' : 'block';
+            if (!isOpen) renderVariantsManager(id);
+        }
+
+        function renderVariantsManager(id) {
+            const p = products.find(x => x.id === id);
+            const box = document.getElementById('vlist_' + id);
+            const vars = p.variants || [];
+            box.innerHTML = `
+    <div style="font-size:0.78rem; color:var(--gray); margin-bottom:8px; font-weight:600;">Naam, Description aur Price daalo:</div>
+    ${vars.map((v, i) => `
+      <div class="variant-row-admin" id="vrow_${v.id}">
+        <input id="vname_${v.id}" value="${v.name}" placeholder="Quality naam" style="flex:2; min-width:100px;">
+        <input id="vdesc_${v.id}" value="${v.desc || ''}" placeholder="Description (optional)" style="flex:2; min-width:100px;">
+        <input id="vprice_${v.id}" type="number" value="${v.price}" placeholder="₹" style="width:80px;">
+        <button class="save-btn" style="font-size:0.75rem; padding:4px 10px;" onclick="saveVariant(${id},'${v.id}')">Save</button>
+        <button class="v-del-btn" onclick="deleteVariant(${id},'${v.id}')">🗑️</button>
+      </div>
+    `).join('')}
+    <button class="add-variant-btn" onclick="addVariant(${id})">+ Nayi Quality Add Karo</button>
+  `;
+        }
+
+        function saveVariant(pid, vid) {
+            const p = products.find(x => x.id === pid);
+            const v = p.variants.find(x => x.id === vid);
+            v.name = document.getElementById('vname_' + vid).value.trim() || v.name;
+            v.desc = document.getElementById('vdesc_' + vid).value.trim();
+            v.price = parseInt(document.getElementById('vprice_' + vid).value) || v.price;
+            saveProducts();
+            renderProducts();
+            const btn = event.target;
+            btn.textContent = '✅';
+            setTimeout(() => btn.textContent = 'Save', 1200);
+        }
+
+        function deleteVariant(pid, vid) {
+            const p = products.find(x => x.id === pid);
+            if (!confirm('Yeh quality hatana chahte ho?')) return;
+            p.variants = p.variants.filter(x => x.id !== vid);
+            saveProducts();
+            renderProducts();
+            renderVariantsManager(pid);
+            // Update variants count in table
+            const span = document.querySelector(`#vpanel_${pid}`).previousElementSibling.querySelector('span');
+            if (span) span.textContent = `🎯 Qualities (${p.variants.length})`;
+        }
+
+        function addVariant(pid) {
+            const p = products.find(x => x.id === pid);
+            if (!p.variants) p.variants = [];
+            const newV = { id: 'v_' + Date.now(), name: 'Nayi Quality', desc: '', price: p.price };
+            p.variants.push(newV);
+            saveProducts();
+            renderProducts();
+            renderVariantsManager(pid);
+        }
+
+        function deleteProduct(id) {
+            const p = products.find(x => x.id === id);
+            if (!confirm(`"${p.name}" delete karna chahte ho? Yeh wapas nahi aayega.`)) return;
+            products = products.filter(x => x.id !== id);
+            delete cart[id];
+            saveProducts();
+            renderProducts();
+            renderAdminTable();
+            updateCartUI();
+        }
+
+        function toggleAddForm() {
+            const body = document.getElementById('addFormBody');
+            const btn = document.getElementById('addToggleBtn');
+            const open = body.classList.toggle('open');
+            btn.textContent = open ? '✕ Band Karo' : '+ Add Karo';
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('new_name').value.trim();
+            const price = parseInt(document.getElementById('new_price').value);
+            const unit = document.getElementById('new_unit').value.trim();
+            const emoji = document.getElementById('new_emoji').value.trim() || '📦';
+            const cat = document.getElementById('new_cat').value;
+            const image = document.getElementById('new_image').value.trim();
+            const err = document.getElementById('addError');
+            if (!name) { err.textContent = '❌ Product naam zaroori hai!'; return; }
+            if (!price || price < 1) { err.textContent = '❌ Valid price daalo!'; return; }
+            if (!unit) { err.textContent = '❌ Unit daalo (jaise Bag, Truck...)!'; return; }
+            err.textContent = '';
+            const newId = Date.now();
+            products.push({ id: newId, name, emoji, image, unit, price, cat, inStock: true });
+            saveProducts();
+            renderProducts();
+            renderAdminTable();
+            document.getElementById('new_name').value = '';
+            document.getElementById('new_price').value = '';
+            document.getElementById('new_unit').value = '';
+            document.getElementById('new_emoji').value = '';
+            document.getElementById('new_image').value = '';
+            document.getElementById('emojiPreview').textContent = '❓';
+            toggleAddForm();
+            alert('✅ "' + name + '" add ho gaya!');
+        }
+
+        function toggleStock(id) {
+            const p = products.find(x => x.id === id);
+            p.inStock = document.getElementById('stock_' + id).checked;
+            const lbl = document.getElementById('stockLabel_' + id);
+            lbl.textContent = p.inStock ? 'Available' : 'Out of Stock';
+            lbl.className = p.inStock ? 'stock-yes' : 'stock-no';
+            saveProducts();
+            renderProducts();
+            document.getElementById('availableProducts').textContent = products.filter(p => p.inStock).length;
+        }
+
+        // ===== INIT =====
+        renderProducts();
+        if (waNumber) document.getElementById('waInput') && (document.getElementById('waInput').value = waNumber);
+    </script>
+</body>
+
+</html>
